@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Ek Surprise Tumhare Liye 🎁</title>
+<meta name="claude:search" content="A birthday surprise page that starts locked. The visitor answers three fun multiple-choice questions to unlock a birthday wish with confetti, a cake and a personal note. Hinglish text, pink and gold, playful e-card style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#fff0f5;--bg2:#fff6dd;--text:#3a1c3a;--muted:#7b5a7a;--card:#ffffffd9;--accent:#ff4f8b;--gold:#ffb703;--ok:#2bb673;--bad:#e5484d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b1033;--bg2:#161a3d;--text:#fff1f8;--muted:#d9b9d6;--card:#ffffff17;--accent:#ff6fa3;--gold:#ffd166}}
+:root[data-theme="dark"]{--bg1:#2b1033;--bg2:#161a3d;--text:#fff1f8;--muted:#d9b9d6;--card:#ffffff17;--accent:#ff6fa3;--gold:#ffd166}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--text);background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg1));background-size:300% 300%;animation:gb 14s ease infinite;display:flex;justify-content:center;overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:6}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bg i{position:absolute;bottom:-40px;font-style:normal;opacity:.5;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+main{width:100%;max-width:480px;padding:26px 18px 44px;position:relative;z-index:2;text-align:center}
+.screen{display:none;animation:in .6s ease both}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,8.5vw,2.8rem);line-height:1.15;margin:10px 0;color:var(--accent)}
+h2{font-family:Georgia,serif;font-size:1.3rem;margin:4px 0 14px}
+p{color:var(--muted);line-height:1.55;margin:8px 0}
+.card{background:var(--card);backdrop-filter:blur(8px);border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 8px 30px #0001}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 26px;background:var(--accent);color:#fff;cursor:pointer;margin:6px 4px;transition:transform .15s}
+button:active{transform:scale(.95)}
+button.gh{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.lock{font-size:5rem;display:inline-block;animation:wob 2.2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.dots{display:flex;justify-content:center;gap:10px;margin:6px 0 16px}
+.dots b{width:12px;height:12px;border-radius:50%;background:#ffffff;border:2px solid var(--accent);transition:.3s}
+.dots b.d{background:var(--accent)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid transparent;border-radius:16px;padding:14px 16px;margin:10px 0;font-weight:600}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:#2bb67322}
+.opt.no{border-color:var(--bad);animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#hint{min-height:1.4em;font-size:.92rem;color:var(--bad)}
+.unl{font-size:6rem;animation:pop .7s ease both}
+@keyframes pop{from{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.25)}}
+.cake{width:190px;height:180px;margin:0 auto;display:block}
+.flame{transform-origin:center bottom;animation:fl .5s infinite alternate;transition:opacity .4s}
+.out .flame{opacity:0;animation:none}
+@keyframes fl{to{transform:scale(1.15) rotate(4deg)}}
+.note{text-align:left;white-space:pre-wrap;line-height:1.7;font-size:1.05rem;color:var(--text);min-height:6em}
+.sig{text-align:right;font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:1.1rem;margin-top:10px}
+.cur::after{content:"|";animation:bl .8s infinite}
+@keyframes bl{50%{opacity:0}}
+.step{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@keyframes gb{50%{background-position:100% 100%}}
+h1{background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shm 4s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+.badge{width:112px;height:112px;margin:6px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:3.4rem;color:#4a2300;background:radial-gradient(circle at 30% 25%,#fff3b0,#ffb703 60%,#e08a00);box-shadow:0 0 0 6px #ffb70355,0 0 40px #ffb703aa;animation:gl 2.4s ease-in-out infinite}
+.badge.sm{width:84px;height:84px;font-size:2.5rem}
+@keyframes gl{50%{box-shadow:0 0 0 12px #ffb70333,0 0 64px #ff4f8bcc;transform:scale(1.06)}}
+.card{border:1px solid #ffffff55}
+body,h1,h2,button{font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif}
+.card{border:2px dashed var(--accent);border-radius:30px}
+button{box-shadow:0 5px 0 #c93a6c}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c93a6c}
+button.gh{box-shadow:none}
+.opt{border-radius:22px;box-shadow:none}
+.badge{background:radial-gradient(circle at 30% 25%,#fff,#ffc2d9 60%,#ff8fb8);box-shadow:0 0 0 6px #ff8fb855,0 0 40px #ff8fb8aa}
+@keyframes gl{50%{box-shadow:0 0 0 12px #ff8fb833,0 0 60px #ffb703aa;transform:scale(1.06)}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<canvas id="fx"></canvas>
+<main>
+
+<section class="screen on" id="s0">
+<div class="lock">🎁</div>
+<div class="badge sm">🧸</div>
+<h1>Mansii, ek surprise tumhare liye!</h1>
+<p>Yeh surprise abhi band hai 🎀 Isko kholne ke liye 3 chhote se sawalon ka jawab do.</p>
+<button id="start">Shuru karo ✨</button>
+</section>
+
+<section class="screen" id="s1">
+<div class="step" id="stp"></div>
+<div class="dots" id="dots"></div>
+<div class="card">
+<h2 id="q"></h2>
+<div id="opts"></div>
+<div id="hint"></div>
+</div>
+</section>
+
+<section class="screen" id="s2">
+<div class="unl">🔓</div>
+<h1>Unlocked!</h1>
+<p>Wah! Sab sahi jawab. Surprise khul raha hai…</p>
+</section>
+
+<section class="screen" id="s3">
+<div style="font-size:2.2rem">🎈🎉🎈</div>
+<div class="badge">🎀</div>
+<h1>Happy 18th Birthday<br><span id="nm"></span>! 👑</h1>
+<div class="card" id="cb">
+<svg class="cake" viewBox="0 0 200 190" aria-label="Birthday cake">
+<g class="flame"><ellipse cx="70" cy="38" rx="6" ry="11" fill="#ffb703"/></g>
+<g class="flame"><ellipse cx="100" cy="32" rx="6" ry="11" fill="#ffb703"/></g>
+<g class="flame"><ellipse cx="130" cy="38" rx="6" ry="11" fill="#ffb703"/></g>
+<rect x="66" y="50" width="8" height="30" rx="3" fill="#4cc9f0"/>
+<rect x="96" y="44" width="8" height="36" rx="3" fill="#b5179e"/>
+<rect x="126" y="50" width="8" height="30" rx="3" fill="#4cc9f0"/>
+<rect x="30" y="80" width="140" height="42" rx="10" fill="#ff8fab"/>
+<path d="M30 92q12 14 24 0t24 0 24 0 24 0 24 0 20 0v-4a10 10 0 0 0-10-8H40a10 10 0 0 0-10 8z" fill="#fff"/>
+<rect x="16" y="122" width="168" height="48" rx="12" fill="#ff4f8b"/>
+<rect x="16" y="140" width="168" height="8" fill="#fff" opacity=".6"/>
+</svg>
+<p id="cm">Pehle ek wish maango, phir candles bujhao 🕯️</p>
+<button id="blow">Candles bujhao 🕯️</button>
+</div>
+<div class="card" id="nc" style="display:none">
+<div class="step">Ek chhota sa message 💌</div>
+<div class="note cur" id="nt"></div>
+<div class="sig" id="sg"></div>
+</div>
+<button class="gh" id="again">Dobara dekho 🔁</button>
+<button id="cf">Confetti 🎊</button>
+</section>
+
+</main>
+<script>
+/* ===== YAHAN BADLO: naam, note aur questions ===== */
+const CFG={
+  name:"Mansii",
+  from:"Divyanshu",
+  note:"Mansii, tum meri life ke sabse khaas logon mein se ho. Penguin kaho, Baburao kaho ya Dora, tum hamesha meri favourite rahogi! 😄\n\nAaj tum 18 ki ho gayi, officially adult. Par mere liye tum wahi Mansii ho jo gusse mein bolti hai “jao, main baat hi nahi kar rahi” aur 5 minute baad khud baat karne aa jaati hai. 🙄💖\n\nDua hai ki yeh naya chapter tumhe woh sab de jo tum chahti ho: khushi, success aur bahut saara pyaar. Hamesha aise hi hansti raho. ✨\n\nAur haan, party pakki hai aur treat meri taraf se! 🎂",
+  qs:[
+    {q:"Is party ki queen kaun hai?",o:["Koi aur","Mansii 👑","Sirf cake 🎂"],a:1,h:"Aaj ka din kiska hai?"},
+    {q:"Mansii ka sabse funny nickname kya hai?",o:["Penguin 🐧","Baburao 😂","Dora 🗺️"],a:1,h:"Hera Pheri wala 😉"},
+    {q:"Mansii gussa hone par sabse pehle kya bolti hai?",o:["Bhad mein jao 😤","Jao, main baat hi nahi kar rahi 🙄","Main hi bevakoof hoon 🥲"],a:1,h:"Aur 5 minute baad khud baat karne aa jaati hai 😜"}
+  ]
+};
+/* ================================================== */
+const $=id=>document.getElementById(id);
+function show(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on');scrollTo(0,0)}
+// floating emoji background
+const em=['🎈','🎂','🎁','✨','💖','🎉','🍰','👑','🌸','⭐','🧸','🎀','🦋','🐧'];
+for(let i=0;i<22;i++){const e=document.createElement('i');e.textContent=em[i%em.length];e.style.left=Math.random()*100+'%';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*14)+'s';$('bg').appendChild(e)}
+// confetti
+const cv=$('fx'),x=cv.getContext('2d');let ps=[],run=false;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function boom(n=160){const cs=['#ff4f8b','#ffb703','#4cc9f0','#b5179e','#80ed99','#ffffff'];
+for(let i=0;i<n;i++)ps.push({x:Math.random()*cv.width,y:-10-Math.random()*cv.height*.4,vx:Math.random()*4-2,vy:Math.random()*3+2,s:Math.random()*8+4,c:cs[i%cs.length],r:Math.random()*6,vr:Math.random()*.3-.15});
+if(!run){run=true;loop()}}
+function loop(){x.clearRect(0,0,cv.width,cv.height);
+ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+ps=ps.filter(p=>p.y<cv.height+20);
+if(ps.length)requestAnimationFrame(loop);else run=false}
+// quiz
+let qi=0,busy=false;
+function renderQ(){
+  const d=CFG.qs[qi];busy=false;
+  $('stp').textContent='Sawal '+(qi+1)+' / '+CFG.qs.length;
+  $('dots').innerHTML=CFG.qs.map((_,i)=>'<b class="'+(i<qi?'d':'')+'"></b>').join('');
+  $('q').textContent=d.q;$('hint').textContent='';$('hint').style.color='';
+  $('opts').innerHTML='';
+  d.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(b,i);$('opts').appendChild(b)});
+}
+function pick(b,i){
+  if(busy)return;const d=CFG.qs[qi];
+  if(d.a===-1||i===d.a){busy=true;b.classList.add('ok');if(d.a===-1){$('hint').style.color='var(--ok)';$('hint').textContent='Hahaha, bilkul! 😂'}
+    setTimeout(()=>{qi++;if(qi<CFG.qs.length)renderQ();else unlock()},700)}
+  else{b.classList.add('no');$('hint').textContent='Oops, galat! Hint: '+d.h;setTimeout(()=>b.classList.remove('no'),450)}
+}
+function unlock(){show(2);boom(80);setTimeout(()=>{show(3);boom(220);type()},1800)}
+// final screen
+function type(){
+  $('nm').textContent=CFG.name;$('sg').textContent='';$('nt').textContent='';
+  $('cb').classList.remove('out');$('blow').textContent='Candles bujhao 🕯️';$('nc').style.display='none';
+}
+let tm;
+$('blow').onclick=()=>{
+  const o=$('cb').classList.toggle('out');
+  if(!o){$('blow').textContent='Candles bujhao 🕯️';return}
+  $('blow').textContent='Wah! Wish poori ho ✨';boom(240);
+  $('cm').textContent='Wish maang li? Ab ek message padho 👇';
+  $('nc').style.display='block';clearInterval(tm);
+  const t=CFG.note;let k=0;$('nt').textContent='';$('sg').textContent='';
+  tm=setInterval(()=>{k++;$('nt').textContent=t.slice(0,k);
+    if(k>=t.length){clearInterval(tm);$('nt').classList.remove('cur');$('sg').textContent='— '+CFG.from+' 💖'}},38);
+  $('nt').classList.add('cur');
+  setTimeout(()=>$('nc').scrollIntoView({behavior:'smooth',block:'center'}),400);
+};
+$('start').onclick=()=>{qi=0;show(1);renderQ()};
+$('again').onclick=()=>{clearInterval(tm);qi=0;$('cm').textContent='Pehle ek wish maango, phir candles bujhao 🕯️';show(0)};
+$('cf').onclick=()=>boom();
+</script>
+</body>
+</html>
